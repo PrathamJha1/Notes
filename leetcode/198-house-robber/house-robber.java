@@ -1,18 +1,23 @@
 class Solution {
-    public int recur(int [] nums, int [] dp, int i , int n){
-        if(i >= n){
-            return 0;
-        }
-        if(dp[i] != -1){
-            return dp[i];
-        }
-        dp[i] = Math.max(recur(nums,dp,i + 2, n) + nums[i], recur(nums,dp,i + 1,n));
-        return dp[i];
-    }
     public int rob(int[] nums) {
         int n = nums.length;
         int [] dp = new int [n + 1];
-        Arrays.fill(dp,-1);
-        return recur(nums,dp,0,n);
+        if(n < 2){
+            return nums[0];
+        }
+        int ans = 0;
+        dp[0] = nums[0];
+        dp[1] = Math.max(nums[0], nums[1]);
+        for(int i = 2; i < n; i++){
+            if(i >= 2){
+                dp[i] = dp[i - 2] + nums[i];
+            }
+            dp[i] = Math.max(dp[i], dp[i - 1]);
+        }
+        for(int i = 0; i < n;i ++){
+            System.out.println(dp[i]);
+            ans = Math.max(ans,dp[i]);
+        }
+        return ans;
     }
 }
